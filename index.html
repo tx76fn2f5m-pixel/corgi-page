@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>コーギーを見れば幸せになる</title>
+ 
+  <style>
+    body {
+      margin: 0;
+      font-family: "Hiragino Maru Gothic ProN", sans-serif;
+      background: linear-gradient(#fff3c4, #ffd6a5);
+      text-align: center;
+    }
+
+    header {
+      background-color: #ffb703;
+      padding: 30px;
+      color: #fff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    .corgi {
+      margin: 40px auto;
+      width: 300px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 25px;
+      width: 80%;
+      max-width: 500px;
+      margin: 20px auto;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    button {
+      background: #fb8500;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff9f1c;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .photo-area {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 40px auto;
+      flex-wrap: wrap;   
+
+    }
+
+    .photo-area img {
+      width: 350px;   
+      height: auto;
+      border-radius: 20px;
+
+      border: 8px solid #fff;   /* 枠 */
+      background: #fff;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+    .cute-title {
+      color: #fb8500;
+      font-size: 1.8em;
+      letter-spacing: 0.1em;
+      margin-bottom: 15px;
+    }
+
+    .cute-title::after {
+      content: "💛";  
+      display: block;
+      font-size: 0.8em;
+      margin-top: 5px;
+    }
+    .charm-text {
+      line-height: 1.8;
+      font-size: 15px;
+      text-align: left;
+          }
+    /* 魅力専用フレーム */
+    .charm-box {
+      background: linear-gradient(135deg, #fffaf0, #fff1d6);
+      border: 3px solid #ffb703;
+      border-radius: 30px;
+      padding: 30px;
+      width: 85%;
+      max-width: 600px;
+      margin: 40px auto;
+      position: relative;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+    }
+
+    /* 上のラベル */
+    .charm-box::before {
+      content: "🐶 Corgi Charm";
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffb703;
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+    }
+    .charm-box:hover {
+      transform: translateY(-5px);
+      transition: 0.3s;
+    }
+     .charm-box {
+      background-image: radial-gradient(#ffd166 10%,               transparent 11%);
+      background-size: 40px 40px;
+    }
+    /* おしゃれなフェードイン */
+    .trivia-box {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: elegantFade 1s ease-out forwards;
+      animation-delay: 0.4s;
+    }
+
+    /* キーフレーム */
+    @keyframes elegantFade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ホバーは控えめ */
+    .trivia-box:hover {
+      box-shadow: 0 16px 35px rgba(0,0,0,0.18);
+      transform: translateY(-4px);
+      transition: 0.4s ease;
+    }
+    .trivia-box h2 {
+      opacity: 0;
+      animation: elegantFade 0.8s ease-out forwards;
+      animation-delay: 0.8s;
+    }
+    /* 全国ドッグラン用 */
+    .dogrun-box {
+      width: 90%;
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 35px 25px;
+      background: linear-gradient(135deg, #fff7e6, #ffe8c2);
+      border-radius: 30px;
+      border: 3px dashed #fb8500;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .dogrun-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .dogrun-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .dogrun-card h3 {
+      margin-top: 0;
+      color: #fb8500;
+      font-size: 1.1em;
+    }
+
+    .dogrun-card a {
+      color: #ff7a00;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .dogrun-card a:hover {
+      text-decoration: underline;
+    }
+    .dogrun-image {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      margin: 20px auto;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    } 
+
+    </style>
+</head>
+<body>
+
+<header>
+  <h1>🐾 コーギーのcuteなところ 🐾</h1>
+  <p>短い足 × ぷりぷりおしり = 正義</p>
+</header>
+   
+
+<div class="photo-area">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg4kvXnVe7XbPdkQoNd5wBSiGcNnagUd4cRA&s">
+  <img src="https://p.potaufeu.asahi.com/b10b-p/picture/23235362/963ebc41d953caa3ed4ac3b87bc19b9d.jpg">
+</div>
+    
+    <div class="card trivia-box">
+  <h2 class="cute-title">🐾 コーギー豆知識 🐾</h2>
+
+  <p class="charm-text">
+    <strong>🦴 何が好き？</strong><br>
+    人と一緒にいることが大好き。遊ぶのも食べるのも大好物で、
+    「褒められる」「役割をもらう」とテンション爆上がり。<br><br>
+
+    <strong>🌍 どこ出身？</strong><br>
+    イギリス・ウェールズ地方出身。<br>
+    もともとは牛を追う牧羊犬で、短い足は仕事のための体型。<br><br>
+
+    <strong>🍑 なぜ尻尾がある子とない子がいる？</strong><br>
+    生まれつき短い子もいれば、昔は作業中のケガ防止で
+    尻尾を短くしていた名残も。<br>
+    今は尻尾あり・なし、どっちも正解。
+  </p>
+</div>
+<div class="charm-box">
+  <h2 class="cute-title">🐾 コーギーの魅力 🐾</h2>
+
+  <p class="charm-text">
+    ・短足でちょこちょこ走る姿がとにかく可愛い<br>
+    ・感情が顔としっぽに全部出るので見ていて飽きない<br>
+    ・ぷりぷりのおしりは歩くだけで癒し効果抜群🍑<br>
+    ・実はとても賢く、人の気持ちを読むのが上手<br>
+    ・甘えん坊だけど自立心もあって、程よい距離感が最高<br>
+    ・感情が顔としっぽに全部出るので見ていて飽きない<br>
+    ・甘えん坊だけどベタベタしすぎない絶妙な距離感<br>
+    ・賢くて、人の気持ちをよく察する<br>
+    ・家族を守ろうとする番犬気質な一面もある<br>
+    ・遊びスイッチが入ると全力ではしゃぐ<br>
+    </p>
+</div>
+
+
+
+  <button onclick="alert('コーギーは世界を救う🐾')">
+    押すと幸せになる
+  </button>
+
+
+
+<!-- 全国ドッグラン -->
+<div class="dogrun-box">
+  <h2 class="cute-title">🐾 全国おすすめドッグラン 🐾</h2>
+
+  <div class="dogrun-list">
+
+    <div class="dogrun-card">
+      <h3>🌿 東京｜代々木公園 ドッグラン</h3>
+      <p>
+        都内最大級でアクセス抜群。<br>
+        小型犬・中大型犬エリア分けで安心。<br>
+        <a href="https://www.tokyo-park.or.jp/park/yoyogi/" target="_blank">
+          ▶ 公式サイト
+        </a>
+      </p>
+     <img 
+        src="https://www.gowithdog.org/wp-content/uploads/2021/04/C7CD3799-A737-4632-A0CD-38547B6CDD0E.jpeg"
+        alt="代々木公園ドッグラン"
+        class="dogrun-image"
+    >
+    </div>
+
+    <div class="dogrun-card">
+      <h3>🌿 北海道｜ノーザンホースパーク ドッグラン</h3>
+      <p>
+        とにかく広い！自然の中で全力疾走できる。<br>
+        <a href="https://www.northern-horsepark.jp/" target="_blank">
+          ▶ 公式サイト
+        </a>
+      </p>
+    <img 
+                    src="https://d3ssnobl9mdah8.cloudfront.net/ai_temp_images/8e51ee03-259b-4882-ab55-f16a336ab8fa.jpg"
+        alt="ノーザンホースパーク代々木公園ドッグラン"
+        class="dogrun-image"
+    >    
+    </div>
+
+    <div class="dogrun-card">
+      <h3>🏯 愛知｜大高緑地 ドッグラン</h3>
+      <p>
+        地面がやさしく足腰に安心。無料なのも嬉しい。<br>
+        <a href="https://www.aichi-koen.com/odaka/" target="_blank">
+          ▶ 公式サイト
+        </a>
+      </p>
+    <img 
+        src="https://d3ssnobl9mdah8.cloudfront.net/ai_temp_images/d35bd484-689f-432e-95da-ba1347a5abab.jpg"
+        alt="大高緑地 ドッグラン"
+        class="dogrun-image"
+    >    
+    </div>
+
+    <div class="dogrun-card">
+      <h3>🌊 大阪｜鶴見緑地 ドッグラン</h3>
+      <p>
+        都市公園なのに広々。初心者にもおすすめ。<br>
+        <a href="https://www.tsurumi-ryokuchi.jp/" target="_blank">
+          ▶ 公式サイト
+        </a>
+      </p>
+    <img 
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGq2QncLvlkzs56QeIjw264P9q25zOrynRtQ&s"
+        alt="鶴見緑地 ドッグラン"
+        class="dogrun-image"
+    >        
+    </div>
+
+    <div class="dogrun-card">
+      <h3>🌴 福岡｜海の中道海浜公園 ドッグラン</h3>
+      <p>
+        景色も最高で写真映え◎<br>
+        <a href="https://uminaka-park.jp/" target="_blank">
+          ▶ 公式サイト
+        </a>
+      </p>
+    <img 
+        src="https://uminakatabi.com/cms/wp-content/uploads/2021/07/IMG_3618.jpg"
+        alt="海の中道海浜公園 ドッグラン"
+        class="dogrun-image"
+    >        
+    </div>
+
+  </div>
+</div>
+
+
+  </div>
+</div>
+
+<footer>
+  © 2026 Corgi Lovers Club
+</footer>
+    
+</body>
+</html>
